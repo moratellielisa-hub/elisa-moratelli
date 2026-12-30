@@ -1,3 +1,5 @@
+import { articoliProgrammati } from "./programmati";
+
 export interface ArticleSection {
   heading?: string;
   paragraphs: string[];
@@ -11,22 +13,24 @@ export interface Article {
   metaDescription: string;
   excerpt: string;
   date: string;
+  updated?: string;
   readingTime: string;
   keywords: string[];
   sections: ArticleSection[];
   faq?: { domanda: string; risposta: string }[];
 }
 
-export const articles: Article[] = [
+const articoliBase: Article[] = [
   {
     slug: "consulente-del-lavoro-cosa-fa",
     title: "Cosa fa un Consulente del Lavoro? Guida completa per aziende",
-    metaTitle: "Cosa fa un Consulente del Lavoro | Guida Completa 2026",
+    metaTitle: "Cosa fa un Consulente del Lavoro | Guida Completa",
     metaDescription:
       "Cosa fa un Consulente del Lavoro, quando serve alla tua azienda e come sceglierlo: buste paga, assunzioni, adempimenti INPS e INAIL. Guida completa.",
     excerpt:
       "Buste paga, assunzioni, contratti, adempimenti: il Consulente del Lavoro è il professionista che affianca ogni azienda con dipendenti. Ecco cosa fa davvero e quando serve.",
     date: "2026-06-10",
+    updated: "2026-12-30",
     readingTime: "5 min",
     keywords: ["consulente del lavoro", "cosa fa il consulente del lavoro", "buste paga", "gestione personale"],
     sections: [
@@ -62,7 +66,7 @@ export const articles: Article[] = [
       {
         domanda: "Il Consulente del Lavoro è obbligatorio?",
         risposta:
-          "Non è obbligatorio per legge affidarsi a un Consulente del Lavoro, ma l'elaborazione dei cedolini e gli adempimenti connessi possono essere svolti solo dal datore di lavoro stesso o da professionisti abilitati. Nella pratica, quasi tutte le aziende con dipendenti si affidano a un Consulente del Lavoro.",
+          "Non è obbligatorio per legge affidarsi a un Consulente del Lavoro. Gli adempimenti possono essere curati dal datore di lavoro, anche tramite propri dipendenti, oppure da professionisti abilitati. Le imprese artigiane e le altre piccole imprese possono rivolgersi anche ai servizi istituiti dalle associazioni di categoria. Nella pratica, quasi tutte le aziende con dipendenti si affidano a un Consulente del Lavoro.",
       },
       {
         domanda: "Quanto costa un Consulente del Lavoro?",
@@ -132,12 +136,13 @@ export const articles: Article[] = [
   {
     slug: "quanto-costa-consulente-del-lavoro",
     title: "Quanto costa un Consulente del Lavoro? Guida ai costi per le aziende",
-    metaTitle: "Quanto Costa un Consulente del Lavoro | Prezzi e Preventivi 2026",
+    metaTitle: "Quanto Costa un Consulente del Lavoro | Prezzi e Preventivi",
     metaDescription:
       "Quanto costa un Consulente del Lavoro per un'azienda? Costo per cedolino, canoni mensili, pratiche una tantum: guida completa ai prezzi e come valutare un preventivo.",
     excerpt:
       "Costo per cedolino, canone mensile, pratiche una tantum: ecco come si compone davvero il costo di un Consulente del Lavoro e come valutare un preventivo.",
     date: "2026-06-10",
+    updated: "2026-12-30",
     readingTime: "4 min",
     keywords: ["quanto costa consulente del lavoro", "costo consulente del lavoro", "prezzo elaborazione buste paga", "costo cedolino"],
     sections: [
@@ -187,12 +192,13 @@ export const articles: Article[] = [
   {
     slug: "assumere-primo-dipendente",
     title: "Assumere il primo dipendente: guida passo passo per l'azienda",
-    metaTitle: "Assumere il Primo Dipendente | Guida Passo Passo 2026",
+    metaTitle: "Assumere il Primo Dipendente | Guida Passo Passo",
     metaDescription:
       "Cosa fare per assumere il primo dipendente in regola: posizioni INPS e INAIL, scelta del CCNL, comunicazione UNILAV, lettera di assunzione, agevolazioni e costi. Guida pratica.",
     excerpt:
       "Aprire le posizioni INPS e INAIL, scegliere il contratto, inviare la comunicazione obbligatoria, verificare gli incentivi. Ecco tutti i passaggi per la prima assunzione, in ordine.",
     date: "2026-09-09",
+    updated: "2026-12-30",
     readingTime: "6 min",
     keywords: ["assumere primo dipendente", "prima assunzione", "comunicazione obbligatoria assunzione", "aprire posizione INPS"],
     sections: [
@@ -225,7 +231,7 @@ export const articles: Article[] = [
       {
         heading: "4. Inviare la comunicazione obbligatoria (UNILAV)",
         paragraphs: [
-          "È l'adempimento più importante: la comunicazione di assunzione al Centro per l'Impiego va inviata entro le ore 24 del giorno precedente l'inizio del lavoro. Anche un solo giorno di ritardo espone l'azienda alla maxi-sanzione per lavoro irregolare, che parte da diverse migliaia di euro per ogni lavoratore.",
+          "È l'adempimento più importante: la comunicazione di assunzione al Centro per l'Impiego va inviata entro le ore 24 del giorno precedente l'inizio del lavoro. Se il lavoratore inizia senza questa comunicazione, anche per un solo giorno, l'azienda rischia la maxi-sanzione per lavoro irregolare: fino a 30 giorni di lavoro effettivo va da 1.950 a 11.700 euro per ogni lavoratore, e gli importi salgono se il periodo è più lungo.",
           "Per questo motivo il Consulente del Lavoro ha bisogno di sapere della nuova assunzione con qualche giorno di anticipo e di ricevere i dati del lavoratore: documento d'identità, codice fiscale, eventuale permesso di soggiorno, dati bancari.",
         ],
       },
@@ -265,7 +271,7 @@ export const articles: Article[] = [
       {
         domanda: "Posso far iniziare il dipendente e regolarizzarlo dopo?",
         risposta:
-          "No. Il lavoratore trovato al lavoro senza comunicazione preventiva è considerato irregolare e scatta la maxi-sanzione, oltre alla possibile sospensione dell'attività. La comunicazione va sempre inviata prima dell'inizio.",
+          "No. Il lavoratore trovato al lavoro senza comunicazione preventiva è considerato irregolare e scatta la maxi-sanzione. Se l'azienda ha altri lavoratori può arrivare anche la sospensione dell'attività; se il lavoratore è l'unico occupato, la sospensione per lavoro irregolare non si applica, ma resta possibile per gravi violazioni sulla sicurezza. La comunicazione va sempre inviata prima dell'inizio.",
       },
       {
         domanda: "Un artigiano con un solo dipendente ha bisogno del consulente del lavoro?",
@@ -283,6 +289,7 @@ export const articles: Article[] = [
     excerpt:
       "Lo stipendio netto è solo una parte. Contributi, TFR, mensilità aggiuntive e INAIL portano il costo aziendale al 130–140% del lordo. Ecco come farsi i conti prima di assumere.",
     date: "2026-09-09",
+    updated: "2026-12-30",
     readingTime: "5 min",
     keywords: ["quanto costa un dipendente", "costo del lavoro", "costo aziendale dipendente", "calcolo costo dipendente"],
     sections: [
@@ -295,7 +302,7 @@ export const articles: Article[] = [
       {
         heading: "Dal netto al lordo",
         paragraphs: [
-          "Il punto di partenza è la retribuzione lorda, fissata dal CCNL in base al livello di inquadramento. Dal lordo si arriva al netto sottraendo i contributi a carico del lavoratore (circa il 9–10%) e l'IRPEF con le relative addizionali regionali e comunali. Per questo motivo a un netto di 1.500 euro corrisponde, indicativamente, un lordo mensile intorno ai 2.000–2.100 euro, a seconda delle detrazioni.",
+          "Il punto di partenza è la retribuzione lorda, fissata dal CCNL in base al livello di inquadramento. Dal lordo si arriva al netto sottraendo i contributi a carico del lavoratore (circa il 9–10%) e l'IRPEF con le relative addizionali regionali e comunali. Il rapporto tra netto e lordo non è fisso: dipende dal numero di mensilità, dalle detrazioni, dalle addizionali e dalle regole fiscali dell'anno. Per questo, se l'accordo con il lavoratore parte da una cifra netta, il lordo corrispondente va calcolato sul caso concreto prima di fare l'offerta.",
         ],
       },
       {
@@ -338,7 +345,7 @@ export const articles: Article[] = [
       {
         domanda: "Il TFR va versato ogni mese?",
         risposta:
-          "Dipende. Nelle aziende con meno di 50 dipendenti il TFR resta in azienda come accantonamento, salvo che il lavoratore scelga un fondo di previdenza complementare. Nelle aziende con almeno 50 dipendenti va versato al Fondo di Tesoreria INPS.",
+          "Dipende dalla scelta del lavoratore e dalle dimensioni dell'azienda. Se il lavoratore destina il TFR a un fondo pensione, l'azienda lo versa al fondo. Dal 1° luglio 2026, per chi è alla prima assunzione nel settore privato, l'adesione alla previdenza complementare è automatica se entro 60 giorni il lavoratore non decide diversamente. Se invece il TFR non va a un fondo pensione, resta accantonato in azienda oppure, nelle aziende più grandi, va versato al Fondo di Tesoreria INPS: per il 2026 e il 2027 l'obbligo riguarda i datori con una media di almeno 60 addetti nell'anno precedente. Chi versava già al Fondo con le regole precedenti deve verificare la propria posizione.",
       },
       {
         domanda: "Posso avere una simulazione del costo prima di assumere?",
@@ -356,6 +363,7 @@ export const articles: Article[] = [
     excerpt:
       "Iscrizione, denuncia mensile, versamenti e DURC: tutto quello che un'impresa edile trentina deve sapere sulla Cassa Edile per lavorare in regola e partecipare agli appalti.",
     date: "2026-09-09",
+    updated: "2026-12-30",
     readingTime: "5 min",
     keywords: ["cassa edile trento", "cassa edile trentino", "denuncia cassa edile", "DURC impresa edile", "CCNL edilizia"],
     sections: [
@@ -385,8 +393,8 @@ export const articles: Article[] = [
       {
         heading: "Il DURC e la regolarità contributiva",
         paragraphs: [
-          "Perché la Cassa Edile è così importante? Perché la regolarità dei versamenti è una delle condizioni per ottenere il DURC (Documento Unico di Regolarità Contributiva), che attesta che l'impresa è in regola con INPS, INAIL e Cassa Edile. Senza DURC non si partecipa agli appalti pubblici, non si incassano i pagamenti dalle stazioni appaltanti e si rischiano problemi anche nei subappalti privati, dove il committente lo richiede.",
-          "Una denuncia in ritardo o un versamento saltato bloccano il DURC. Per un'impresa edile questo significa fermare i cantieri e i pagamenti: è il motivo per cui la gestione della Cassa Edile deve essere precisa e puntuale ogni mese.",
+          "Perché la Cassa Edile è così importante? Perché la regolarità dei versamenti è una delle condizioni per ottenere il DURC (Documento Unico di Regolarità Contributiva), che attesta che l'impresa è in regola con INPS, INAIL e Cassa Edile. Senza un DURC regolare si rischia l'esclusione dagli appalti pubblici e, nei contratti in corso, la stazione appaltante trattiene dai pagamenti le somme non versate agli enti. Conta anche nei cantieri privati: il committente deve verificare l'idoneità dell'impresa, e il DURC fa parte dei documenti da presentare.",
+          "Una denuncia mancante o un versamento saltato possono bloccare il DURC. Se dalla verifica emerge un'irregolarità, l'impresa riceve via PEC un invito a regolarizzare entro un termine massimo di 15 giorni: se non lo rispetta, il DURC non viene rilasciato. Per un'impresa edile questo può significare fermare lavori e pagamenti: è il motivo per cui la gestione della Cassa Edile deve essere precisa e puntuale ogni mese.",
         ],
       },
       {
@@ -416,32 +424,33 @@ export const articles: Article[] = [
       {
         domanda: "Cosa succede se salto una denuncia mensile?",
         risposta:
-          "La Cassa segnala l'irregolarità, il DURC risulta non regolare e l'impresa non può partecipare agli appalti né ricevere i pagamenti pubblici fino alla regolarizzazione, che comporta anche sanzioni e interessi. È l'errore più costoso che un'impresa edile possa fare.",
+          "Se dalla verifica emerge l'irregolarità, l'impresa riceve un invito a regolarizzare entro un termine massimo di 15 giorni. Se non lo rispetta, il DURC risulta non regolare e questo può impedire di partecipare agli appalti. Nei contratti pubblici in corso, la stazione appaltante trattiene dai pagamenti l'importo non versato e lo gira direttamente agli enti, Cassa Edile compresa. Alla regolarizzazione possono aggiungersi sanzioni e interessi. È l'errore più costoso che un'impresa edile possa fare.",
       },
     ],
   },
   {
     slug: "contratto-tempo-determinato-regole",
     title: "Contratto a tempo determinato: durata, proroghe, causali e trasformazione",
-    metaTitle: "Contratto a Tempo Determinato | Durata, Proroghe e Causali 2026",
+    metaTitle: "Contratto a Tempo Determinato | Durata, Proroghe e Causali",
     metaDescription:
       "Le regole del contratto a tempo determinato: durata massima, quante proroghe sono possibili, quando servono le causali, limiti di utilizzo e trasformazione a indeterminato. Guida per aziende.",
     excerpt:
       "Dodici mesi liberi, poi servono le causali; massimo quattro proroghe; oltre i limiti il contratto diventa a tempo indeterminato. Le regole che ogni datore di lavoro deve conoscere.",
     date: "2026-09-09",
+    updated: "2026-12-30",
     readingTime: "5 min",
     keywords: ["contratto a tempo determinato", "proroga contratto a termine", "causali tempo determinato", "durata massima tempo determinato"],
     sections: [
       {
         paragraphs: [
-          "Il contratto a tempo determinato è lo strumento più usato dalle aziende per gestire picchi di lavoro, sostituzioni e periodi di prova prolungati. Ma è anche il contratto con più regole e più trappole: superare un limite senza accorgersene trasforma automaticamente il rapporto in un contratto a tempo indeterminato, con effetti retroattivi.",
+          "Il contratto a tempo determinato è lo strumento più usato dalle aziende per gestire picchi di lavoro, sostituzioni e periodi di prova prolungati. Ma è anche il contratto con più regole e più trappole: superare senza accorgersene i limiti di durata o il numero massimo di proroghe trasforma il rapporto in un contratto a tempo indeterminato, a partire dal momento in cui il limite viene superato.",
           "Ecco le regole essenziali, spiegate per chi deve decidere.",
         ],
       },
       {
         heading: "Durata massima",
         paragraphs: [
-          "Un contratto a tempo determinato può durare fino a 12 mesi senza bisogno di alcuna motivazione. Oltre i 12 mesi e fino a un massimo di 24 mesi complessivi (tra contratto iniziale, proroghe e rinnovi con lo stesso lavoratore per mansioni equivalenti), serve una causale: una ragione specifica prevista dal CCNL, da un accordo aziendale o, in mancanza, indicata dalle parti per esigenze tecniche, organizzative o produttive. Il CCNL applicato può prevedere durate diverse, quindi va sempre verificato.",
+          "Un contratto a tempo determinato può durare fino a 12 mesi senza bisogno di alcuna motivazione. Oltre i 12 mesi e fino a un massimo di 24 mesi complessivi (tra contratto iniziale, proroghe e rinnovi con lo stesso lavoratore, per mansioni di pari livello e categoria legale), serve una causale: uno dei casi previsti dai contratti collettivi oppure la sostituzione di altri lavoratori. Se i contratti collettivi non prevedono nulla, la legge consente ad azienda e lavoratore di indicare esigenze tecniche, organizzative o produttive, ma solo entro una data che è già stata prorogata più volte: prima di firmare va verificato se questa possibilità è ancora aperta. Il CCNL applicato può prevedere durate complessive diverse, quindi va sempre controllato.",
           "Superati i 24 mesi, salvo un ulteriore contratto in deroga da firmare presso l'Ispettorato del Lavoro, il rapporto si trasforma a tempo indeterminato.",
         ],
       },
@@ -449,7 +458,7 @@ export const articles: Article[] = [
         heading: "Proroghe e rinnovi",
         paragraphs: [
           "La proroga estende un contratto in corso, prima della scadenza: sono ammesse al massimo 4 proroghe nell'arco dei 24 mesi, indipendentemente dal numero di contratti. La quinta proroga trasforma il rapporto a tempo indeterminato.",
-          "Il rinnovo è invece un nuovo contratto dopo la scadenza del precedente: tra un contratto e l'altro deve passare una pausa (il cosiddetto stop and go) di 10 giorni per contratti fino a 6 mesi e di 20 giorni per contratti più lunghi. Un rinnovo richiede sempre la causale, anche nei primi 12 mesi, e comporta un contributo addizionale aumentato.",
+          "Il rinnovo è invece un nuovo contratto dopo la scadenza del precedente: tra un contratto e l'altro deve passare una pausa (il cosiddetto stop and go) di 10 giorni per contratti fino a 6 mesi e di 20 giorni per contratti più lunghi. Nei primi 12 mesi complessivi il rinnovo, come la proroga, non richiede causale: serve solo quando si superano i 12 mesi. Ogni rinnovo comporta però, di regola, un contributo addizionale più alto. Per le attività stagionali valgono regole diverse sia sulle pause sia sulle causali.",
         ],
       },
       {
@@ -461,7 +470,7 @@ export const articles: Article[] = [
       {
         heading: "Costi aggiuntivi",
         paragraphs: [
-          "Il tempo determinato costa più dell'indeterminato: si applica un contributo addizionale dell'1,4% sulla retribuzione, che aumenta dello 0,5% a ogni rinnovo. Alla trasformazione in indeterminato il contributo addizionale degli ultimi 6 mesi viene restituito. È uno dei motivi per cui, quando il lavoratore è valido, la stabilizzazione conviene anche economicamente.",
+          "Di regola il tempo determinato costa più dell'indeterminato: si applica un contributo addizionale dell'1,4% sulla retribuzione, che aumenta di 0,5 punti a ogni rinnovo. Non è dovuto, tra gli altri casi, per la sostituzione di lavoratori assenti e per le attività stagionali indicate dalla legge. Se il contratto viene trasformato a tempo indeterminato, il contributo addizionale viene restituito all'azienda una volta superato il periodo di prova. La restituzione spetta, in misura ridotta, anche se l'assunzione a tempo indeterminato avviene entro sei mesi dalla fine del contratto. È uno dei motivi per cui, quando il lavoratore è valido, la stabilizzazione conviene anche economicamente.",
         ],
       },
       {
@@ -484,12 +493,12 @@ export const articles: Article[] = [
       {
         domanda: "Posso assumere a tempo determinato senza indicare un motivo?",
         risposta:
-          "Sì, per i primi 12 mesi complessivi con lo stesso lavoratore non serve alcuna causale. La causale diventa obbligatoria oltre i 12 mesi e in ogni caso di rinnovo.",
+          "Sì, per i primi 12 mesi complessivi con lo stesso lavoratore non serve alcuna causale, nemmeno in caso di proroga o rinnovo. La causale diventa obbligatoria quando si superano i 12 mesi. Fanno eccezione le attività stagionali, che hanno regole proprie.",
       },
       {
         domanda: "Cosa succede se il dipendente continua a lavorare dopo la scadenza?",
         risposta:
-          "Per i primi 30 giorni (contratti fino a 6 mesi) o 50 giorni (contratti più lunghi) il rapporto prosegue con una maggiorazione retributiva. Oltre questi termini il contratto si considera a tempo indeterminato. La scadenza va quindi gestita per tempo: proroga formale o cessazione.",
+          "Per i primi 30 giorni (contratti di durata inferiore a 6 mesi) o 50 giorni (contratti da 6 mesi in su) il rapporto prosegue con una maggiorazione retributiva, sempre entro i limiti di durata massima. Oltre questi termini il contratto si considera a tempo indeterminato. La scadenza va quindi gestita per tempo: proroga formale o cessazione.",
       },
       {
         domanda: "Il lavoratore a termine ha diritto alle stesse condizioni degli altri?",
@@ -507,6 +516,7 @@ export const articles: Article[] = [
     excerpt:
       "Iscrizione all'Albo, esperienza con i settori del territorio, tempi di risposta e trasparenza sui costi: i criteri per scegliere il consulente del lavoro in Trentino.",
     date: "2026-09-09",
+    updated: "2026-12-30",
     readingTime: "4 min",
     keywords: ["consulente del lavoro trento", "consulente del lavoro vallagarina", "consulente del lavoro rovereto", "studio paghe trento"],
     sections: [
@@ -519,7 +529,7 @@ export const articles: Article[] = [
       {
         heading: "1. L'iscrizione all'Albo",
         paragraphs: [
-          "Sembra scontato ma non lo è: solo i Consulenti del Lavoro iscritti all'Albo (oltre a commercialisti e avvocati che ne diano comunicazione all'Ispettorato) possono elaborare buste paga e tenere gli adempimenti per conto di terzi. Chi si affida a un «centro elaborazione dati» o a un servizio non abilitato si assume un rischio: in caso di controllo, la responsabilità resta dell'azienda. Verificare l'iscrizione all'Ordine dei Consulenti del Lavoro di Trento è il primo passo.",
+          "Sembra scontato ma non lo è: gli adempimenti di lavoro per conto di terzi sono riservati ai Consulenti del Lavoro iscritti all'Albo e a commercialisti e avvocati che ne diano comunicazione all'Ispettorato. Le imprese artigiane e le altre piccole imprese possono rivolgersi anche ai servizi delle associazioni di categoria. Un centro elaborazione dati può occuparsi di calcolo e stampa, ma alle condizioni fissate dalla legge, di regola con l'assistenza di un professionista iscritto all'albo. Prima di affidarsi a qualcuno, conviene quindi chiedere chi è il professionista abilitato che segue la pratica. Verificare l'iscrizione all'Ordine dei Consulenti del Lavoro di Trento è il primo passo.",
         ],
       },
       {
@@ -568,6 +578,24 @@ export const articles: Article[] = [
   },
 ];
 
-export function getArticle(slug: string): Article | undefined {
-  return articles.find((a) => a.slug === slug);
+export const articles: Article[] = [...articoliBase, ...articoliProgrammati];
+
+// Data di oggi in Italia, nel formato AAAA-MM-GG usato dal campo "date".
+function oggiInItalia(now: Date): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Rome",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+// Solo gli articoli già usciti, dal più recente. Quelli con data futura restano nascosti.
+export function getPublishedArticles(now: Date = new Date()): Article[] {
+  const oggi = oggiInItalia(now);
+  return articles.filter((a) => a.date <= oggi).sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export function getPublishedArticle(slug: string, now: Date = new Date()): Article | undefined {
+  return getPublishedArticles(now).find((a) => a.slug === slug);
 }

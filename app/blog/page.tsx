@@ -3,7 +3,10 @@ import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 import AnimatedLines from "@/components/AnimatedLines";
-import { articles } from "@/lib/articles";
+import { getPublishedArticles } from "@/lib/articles";
+
+// Gli articoli programmati compaiono da soli nel giorno indicato in "date".
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Blog | Guide su Buste Paga, Assunzioni e Gestione del Personale",
@@ -19,6 +22,8 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
+  const articles = getPublishedArticles();
+
   return (
     <>
       <script
@@ -59,7 +64,7 @@ export default function BlogPage() {
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6">
             {articles.map((a, i) => (
-              <AnimatedSection key={a.slug} delay={i * 0.08}>
+              <AnimatedSection key={a.slug} delay={Math.min(i * 0.08, 0.4)}>
                 <Link
                   href={`/blog/${a.slug}`}
                   className="group flex flex-col lg:flex-row lg:items-center gap-6 p-8 rounded-2xl bg-card-bg border border-border-light hover:border-rose-cipria hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"

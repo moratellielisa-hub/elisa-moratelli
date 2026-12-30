@@ -3,19 +3,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
-import { articles, getArticle } from "@/lib/articles";
+import { getPublishedArticle, getPublishedArticles } from "@/lib/articles";
+
+// Un articolo programmato risponde 404 fino al giorno indicato in "date", poi si apre da solo.
+export const revalidate = 3600;
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
-  return articles.map((a) => ({ slug: a.slug }));
+  return getPublishedArticles().map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticle(slug);
+  const article = getPublishedArticle(slug);
   if (!article) return {};
   return {
     title: article.metaTitle,
@@ -35,10 +38,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
-  const article = getArticle(slug);
+  const article = getPublishedArticle(slug);
   if (!article) notFound();
 
-  const altri = articles.filter((a) => a.slug !== article.slug).slice(0, 2);
+  const altri = getPublishedArticles().filter((a) => a.slug !== article.slug).slice(0, 2);
 
   return (
     <>
@@ -52,7 +55,7 @@ export default async function ArticlePage({ params }: Props) {
               headline: article.title,
               description: article.metaDescription,
               datePublished: article.date,
-              dateModified: article.date,
+              dateModified: article.updated ?? article.date,
               inLanguage: "it-IT",
               mainEntityOfPage: `https://elisamoratelli.it/blog/${article.slug}`,
               author: {
